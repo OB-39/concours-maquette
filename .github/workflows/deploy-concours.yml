@@ -1,0 +1,50 @@
+name: Déployer la maquette Concours sur GitHub Pages
+
+on:
+  push:
+    branches: ['main']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Récupérer le dépôt
+        uses: actions/checkout@v4
+      - name: Installer Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - name: Installer les dépendances
+        run: npm ci
+      - name: Compiler la version Concours uniquement
+        run: npm run build:concours
+      - name: Retirer les logos bruts inutilisés
+        run: rm -f dist-concours/assets/enp-logo-dark.png dist-concours/assets/enp-logo-light.png
+      - name: Ajouter .nojekyll
+        run: touch dist-concours/.nojekyll
+      - name: Téléverser l’artefact Pages
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist-concours
+
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - name: Publier sur GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

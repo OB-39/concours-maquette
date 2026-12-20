@@ -1,0 +1,181 @@
+﻿@import "tailwindcss";
+
+@theme {
+  --color-enp-navy: #0B2545;
+  --color-enp-navy-deep: #071A32;
+  --color-enp-navy-soft: #F3F6FA;
+  --color-enp-teal: #008080;
+  --color-enp-teal-hover: #006666;
+  --color-enp-teal-dark: #005252;
+  --color-enp-teal-bright: #14A09C;
+  --color-enp-teal-soft: #F0F8F8;
+  --color-enp-teal-border: #B6DCDB;
+  --color-enp-surface: #F5F7FA;
+  --color-enp-border: #DDE3EA;
+  --color-enp-border-strong: #C5D0DC;
+  --color-enp-muted: #506176;
+  --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #ffffff;
+    color: #0b2545;
+    scroll-behavior: smooth;
+    font-feature-settings: "kern" 1, "liga" 1;
+  }
+
+  body {
+    background-color: #ffffff;
+    color: #0b2545;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Strict rectilinear institutional geometry across controls */
+  button,
+  input,
+  select,
+  textarea {
+    border-radius: 0 !important;
+  }
+}
+
+/* Institutional display grotesk, crisp, authoritative, zero cliché serif */
+.font-editorial {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  letter-spacing: -0.024em;
+}
+
+.enp-accent-bar {
+  background: linear-gradient(90deg, #0b2545 0%, #0b2545 70%, #008080 70%, #008080 100%);
+}
+
+.enp-card {
+  background: #ffffff;
+  border: 1px solid #dde3ea;
+  border-radius: 0px;
+}
+
+.enp-card-hover {
+  transition: border-color 160ms ease, background-color 160ms ease;
+}
+
+.enp-card-hover:hover {
+  border-color: #0b2545;
+}
+
+/* Custom hairline scrollbars */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: #f5f7fa;
+}
+::-webkit-scrollbar-thumb {
+  background: #c5d0dc;
+  border-radius: 0px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+  }
+}
+
+/* Dignified institutional motion */
+@keyframes enp-hero-pan {
+  0% {
+    transform: scale(1.0);
+  }
+  100% {
+    transform: scale(1.055);
+  }
+}
+
+@keyframes enp-hero-fade {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes enp-marquee-scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.enp-hero-img {
+  animation: enp-hero-pan 18s ease-out forwards;
+}
+
+.enp-hero-stagger-1 {
+  animation: enp-hero-fade 700ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.enp-hero-stagger-2 {
+  animation: enp-hero-fade 750ms 120ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.enp-hero-stagger-3 {
+  animation: enp-hero-fade 750ms 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.enp-marquee-track {
+  width: max-content;
+  animation: enp-marquee-scroll 30s linear infinite;
+}
+
+.enp-marquee-item {
+  width: 340px;
+}
+
+@media (min-width: 640px) {
+  .enp-marquee-item {
+    width: 480px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .enp-marquee-item {
+    width: 560px;
+  }
+}
+
+.enp-marquee-paused {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .enp-hero-img,
+  .enp-hero-stagger-1,
+  .enp-hero-stagger-2,
+  .enp-hero-stagger-3,
+  .enp-marquee-track {
+    animation: none !important;
+  }
+}

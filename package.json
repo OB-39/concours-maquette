@@ -1,0 +1,31 @@
+{
+  "name": "enp-maquette",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Prototype interactif Lot 1 — Plateforme numérique de gestion de la scolarité de l'ENP (Lomé & Kara)",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "dev:concours": "vite --mode concours",
+    "build": "tsc -b && vite build",
+    "build:concours": "tsc -b && vite build --mode concours",
+    "preview": "vite preview",
+    "preview:concours": "vite preview --outDir dist-concours"
+  },
+  "dependencies": {
+    "lucide-react": "^0.475.0",
+    "qrcode.react": "^4.2.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "recharts": "^2.15.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.0.9",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@vitejs/plugin-react": "^4.3.4",
+    "tailwindcss": "^4.0.9",
+    "typescript": "~5.7.2",
+    "vite": "^6.2.0"
+  }
+}
